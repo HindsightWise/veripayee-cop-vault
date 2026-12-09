@@ -5,8 +5,8 @@
 VeriPayee CoP Vault eliminates misdirected stablecoin transfers, address poisoning, and prompt-injected AI agent payouts on **QDay Aevum Testnet (Chain ID `44005`)** by enforcing **ERC-8004 Confirmation of Payee** directly inside a non-custodial `tUSD8` payment vault supporting both **Scoped Agent Sessions** and **EIP-3009 Gasless Authorizations**.
 
 ## Live Deployment & Verification (Chain 44005)
-- **Live Interactive Console:** https://hindsightwise.github.io/headsup-pulse-even-g2/veripayee-cop-vault/?guest=1
-- **Walkthrough Video Page:** https://hindsightwise.github.io/headsup-pulse-even-g2/veripayee-cop-vault/demo.html
+- **Live Interactive Console:** https://hindsightwise.github.io/veripayee-cop-vault/?guest=1
+- **Walkthrough Video Page:** https://hindsightwise.github.io/veripayee-cop-vault/demo.html
 - **AevumPayeeRegistry (`verified: true`):** [`0x0d82d46d0041Df3bBd7C6A29232935aC03d42A20`](https://explorer-test.qday.info/address/0x0d82d46d0041Df3bBd7C6A29232935aC03d42A20)
 - **AevumScopedPaymentVault (`verified: true`):** [`0x657bFb6a9561FB66b737D8625cDB2A10BCa1c766`](https://explorer-test.qday.info/address/0x657bFb6a9561FB66b737D8625cDB2A10BCa1c766)
 - **Official `tUSD8` (ERC-20 + EIP-3009, `6` decimals):** [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483)
