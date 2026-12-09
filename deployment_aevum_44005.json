@@ -1,0 +1,64 @@
+{
+  "project": "VeriPayee CoP Vault",
+  "network": "QDay Aevum",
+  "chainId": 44005,
+  "rpcUrl": "https://rpc-test.qday.info",
+  "explorerUrl": "https://explorer-test.qday.info",
+  "deployer": "0x79aCda747b0065e080A21AFcaaBD273500755646",
+  "agentExecutor": "0x9602547A792896Ab4f8D71089F12575Cee3b2E2e",
+  "tusd8Address": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "contracts": {
+    "AevumPayeeRegistry": "0x0d82d46d0041Df3bBd7C6A29232935aC03d42A20",
+    "AevumScopedPaymentVault": "0x657bFb6a9561FB66b737D8625cDB2A10BCa1c766"
+  },
+  "merchants": {
+    "verifiedMerchant": "0xAE09ff9b881bD73796a2DEf85e1688aC4d3cA84B",
+    "revokedVendor": "0x6cb27822Cdc0c99c631674084F807cD0E3042B71"
+  },
+  "explorerLinks": {
+    "AevumPayeeRegistry": "https://explorer-test.qday.info/address/0x0d82d46d0041Df3bBd7C6A29232935aC03d42A20",
+    "AevumScopedPaymentVault": "https://explorer-test.qday.info/address/0x657bFb6a9561FB66b737D8625cDB2A10BCa1c766"
+  },
+  "transactions": {
+    "deployRegistryTx": "0x1c44a83fc227e1e14a99c78a34e6305e98255a480ffb0d6118fd8ce20660c9aa",
+    "deployVaultTx": "0xc0b8f7235ee0bdb795f0767b0c05ddc492a11bab32861855c2ba1f5b9a609b73",
+    "fundAgentTx": "0x8edb375a10a2a92fba9a0faeaab39d2f8f69346e4141553425b6d9599211cd7d",
+    "setVerifierTx": "0x9537e660dc00f291b760221fcf51cfe59de75da72ae58b4bb530be69c35627d8",
+    "registerAcmeTx": "0x657865cf8ad781074e6afa6c03575c0bd763ee1c303203b3f1df2393f939cb24",
+    "registerRevokedTx": "0x8e89416a942e0ecc6ccd706b5a78a939bbb3198ba220cfeddc7bd4d1a2c2d707",
+    "revokeVendorTx": "0x3fc9b91636d052a15b8a4313a6d247781d5b78648a1b3745d1c0c5e294baf6a8",
+    "approveTx": "0x6308d8570198c0595855ce84789407201a12ce23e4a9146b197229e397abc7f6",
+    "depositTx": "0xa70fd64d5d459312c23cf82788276bf284406c75ace035bb578ac19d244be641",
+    "depositWithAuthorizationTx": "0x12fbf30afbbc0dea00bb39899efdcc000240cafc1da932541a2fdd0aebcd8f91",
+    "createSessionTx": "0xb66a88c7754b345659e4db0de52a2c4b6c457f54729c62f25924d26f7126a477",
+    "settleSessionTx": "0xbbaa5ffe1a9d72b4a6fe9ea676b171646cd7be782775d351064353d80e60c31c",
+    "settleAuthorizationTx": "0x705cc6c7c0d98d183c88d5ad11a04f5271b2984f649bfea25b8c15b3c548f694"
+  },
+  "livePreflightMatrix": {
+    "matchStatus": 1,
+    "mismatchStatus": 2,
+    "unregisteredStatus": 0,
+    "revokedStatus": 3
+  },
+  "vaultTotalsAfterSeed": {
+    "totalSettledVolumeUnits": "350000",
+    "totalSettlementCount": "2",
+    "vaultRemainingUnits": "200000",
+    "payoutRailTusd8Units": "1750000"
+  },
+  "verification": {
+    "AevumPayeeRegistry": {
+      "verified": true,
+      "method": "standard-input",
+      "submitStatus": 200,
+      "name": "AevumPayeeRegistry"
+    },
+    "AevumScopedPaymentVault": {
+      "verified": true,
+      "method": "standard-input",
+      "submitStatus": 200,
+      "name": "AevumScopedPaymentVault"
+    }
+  },
+  "deployedAtUtc": "2026-12-09T23:27:51.759Z"
+}

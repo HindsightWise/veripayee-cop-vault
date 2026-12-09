@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gallery">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriPayee CoP Vault — ERC-8004 Confirmation of Payee</title>
+  <style>
+    :root, [data-theme="gallery"] {
+      --bg: #0b0e14;
+      --bg-canvas: #0b0e14;
+      --surface: #131822;
+      --bg-surface: #131822;
+      --bg-well: #080b10;
+      --accent: #075985;
+      --border-rim: #263145;
+      --border-strong: #364663;
+      --text-primary: #f1f5f9;
+      --text-muted: #9eb0c9;
+      --accent-primary: #075985;
+      --accent-hover: #0c4a6e;
+      --accent-highlight: #7dd3fc;
+      --status-ok: #4ade80;
+      --status-warn: #fbbf24;
+      --status-err: #f87171;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+    header {
+      border-bottom: 1px solid var(--border-rim);
+      background: var(--bg-surface);
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    button {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-well);
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    button:hover { border-color: var(--accent-highlight); }
+    button:active { transform: scale(0.97); }
+    button:focus-visible { outline: 2px solid var(--accent-highlight); outline-offset: 2px; }
+    button.primary {
+      background: var(--accent-primary);
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    .keycap {
+      display: inline-block;
+      padding: 2px 7px;
+      margin-left: 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-well);
+      color: var(--accent-highlight);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    }
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .instrument-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rim);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: none;
+      min-width: 0;
+    }
+    .instrument-card.wide {
+      grid-column: 1 / -1;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .recessed-well {
+      background: var(--bg-well);
+      border: 1px solid var(--border-rim);
+      border-radius: 6px;
+      padding: 14px;
+      box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.45);
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px 12px;
+      font-size: 0.875rem;
+      margin: 0;
+    }
+    .kv dt { color: var(--text-muted); }
+    .kv dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+    label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin: 12px 0 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 1px solid var(--border-rim);
+      background: var(--bg-well);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+    input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent-highlight);
+      outline-offset: 1px;
+    }
+    .status-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-rim);
+      background: var(--bg-well);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: rgba(74, 222, 128, 0.14); color: var(--status-ok); }
+    .badge.err { background: rgba(248, 113, 113, 0.14); color: var(--status-err); }
+    .badge.warn { background: rgba(251, 191, 36, 0.14); color: var(--status-warn); }
+    a { color: var(--accent-highlight); }
+    .schematic-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+    .schematic-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    footer {
+      max-width: 1140px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+    @media (max-width: 480px) {
+      main { padding: 14px; gap: 14px; }
+      header { padding: 14px; }
+      .kv { grid-template-columns: 1fr; gap: 2px; }
+      .kv dt { margin-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="6" fill="#080b10" stroke="#7dd3fc" stroke-width="1.5"/>
+        <path d="M9 16.5L13.5 21L23 11.5" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>VeriPayee CoP Vault — ERC-8004 Confirmation of Payee</h1>
+        <p>QDay Aevum Testnet (Chain 44005) &middot; Scoped Session &amp; EIP-3009 Gasless tUSD8 Vault</p>
+      </div>
+    </div>
+    <nav class="actions" aria-label="Network controls">
+      <button id="btnAddNetwork" class="primary" type="button">Add QDay Aevum <span class="keycap">44005</span></button>
+      <button id="btnProbeRpc" type="button">Refresh Live RPC <span class="keycap">R</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="instrument-card" aria-labelledby="net-heading">
+      <h2 id="net-heading">Live Aevum Testnet Telemetry <span class="keycap">RPC</span></h2>
+      <div class="recessed-well">
+        <dl class="kv">
+          <dt>Chain ID</dt><dd id="rpcChainId">44005 (0xabe5)</dd>
+          <dt>Latest Block</dt><dd id="rpcBlock">Checking...</dd>
+          <dt>RPC Endpoint</dt><dd>https://rpc-test.qday.info</dd>
+          <dt>tUSD8 Token</dt><dd><a href="https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483" target="_blank" rel="noopener">0x4565...3483</a></dd>
+          <dt>Token Decimals</dt><dd id="rpcTokenMeta">6 (tUSD8)</dd>
+          <dt>CoP Registry</dt><dd id="rpcRegistry">Live on Chain 44005</dd>
+          <dt>Payment Vault</dt><dd id="rpcVault">Live on Chain 44005</dd>
+          <dt>Vault Settled</dt><dd id="rpcVaultStats">--</dd>
+        </dl>
+      </div>
+      <div id="walletMsg" class="status-box" role="status" aria-live="polite">Ready. Querying QDay Aevum Testnet (44005) read-only telemetry.</div>
+    </article>
+
+    <article class="instrument-card" aria-labelledby="cop-heading">
+      <h2 id="cop-heading">Pre-Flight CoP Verifier <span class="keycap">ERC-8004</span></h2>
+      <label for="payeePreset">Sample Directory Entry</label>
+      <select id="payeePreset">
+        <option value="match">Verified Merchant #1: Acme Logistics LLC (0xAE09...A84B)</option>
+        <option value="mismatch">Address Poisoning / Name Mismatch (Evil Spoof Corp)</option>
+        <option value="unregistered">Unregistered Attacker Address (0xBEEF...BEEF)</option>
+        <option value="revoked">Revoked Payee Key (Legacy Vendor Inc)</option>
+      </select>
+
+      <label for="payeeAddress">Recipient Address</label>
+      <input id="payeeAddress" value="0xAE09ff9b881bD73796a2DEf85e1688aC4d3cA84B" />
+
+      <label for="expectedName">Expected Legal Name (Canonicalized)</label>
+      <input id="expectedName" value="Acme Logistics LLC" />
+
+      <label for="amountTusd8">Invoice Amount (tUSD8, per-tx cap 0.25)</label>
+      <input id="amountTusd8" type="number" step="0.01" min="0.01" value="0.20" />
+
+      <div style="margin-top: 14px;">
+        <button id="btnRunCop" class="primary" type="button">Run Pre-Flight &amp; Policy Check <span class="keycap">ENTER</span></button>
+      </div>
+      <div id="copOutput" class="status-box" role="status" aria-live="polite">Select a scenario and run pre-flight verification.</div>
+    </article>
+
+    <article class="instrument-card wide" aria-labelledby="arch-heading">
+      <h2 id="arch-heading">On-Chain Settlement &amp; Guard Schematic <span class="keycap">CEI</span></h2>
+      <div class="recessed-well schematic-wrap">
+        <svg viewBox="0 0 880 140" role="img" aria-label="VeriPayee CoP Vault architecture flow from Agent to Registry and Scoped EIP-3009 Vault">
+          <rect x="16" y="34" width="180" height="72" rx="6" fill="#131822" stroke="#364663" stroke-width="1.5"/>
+          <text x="106" y="64" fill="#f1f5f9" font-size="13" font-weight="600" text-anchor="middle">Agent / EIP-3009 Payer</text>
+          <text x="106" y="86" fill="#9eb0c9" font-size="13" text-anchor="middle">Session or Signed Auth</text>
+
+          <line x1="196" y1="70" x2="256" y2="70" stroke="#7dd3fc" stroke-width="1.8"/>
+          <polygon points="256,65 266,70 256,75" fill="#7dd3fc"/>
+
+          <rect x="266" y="34" width="210" height="72" rx="6" fill="#131822" stroke="#7dd3fc" stroke-width="1.5"/>
+          <text x="371" y="64" fill="#f1f5f9" font-size="13" font-weight="600" text-anchor="middle">AevumPayeeRegistry</text>
+          <text x="371" y="86" fill="#7dd3fc" font-size="13" text-anchor="middle">ERC-8004 CoP Match Guard</text>
+
+          <line x1="476" y1="70" x2="536" y2="70" stroke="#4ade80" stroke-width="1.8"/>
+          <polygon points="536,65 546,70 536,75" fill="#4ade80"/>
+
+          <rect x="546" y="34" width="318" height="72" rx="6" fill="#131822" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="705" y="64" fill="#f1f5f9" font-size="13" font-weight="600" text-anchor="middle">AevumScopedPaymentVault</text>
+          <text x="705" y="86" fill="#9eb0c9" font-size="13" text-anchor="middle">EIP-3009 · Caps · Replay Guard · CEI</text>
+        </svg>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    MIT License &middot; DoraHacks #2442 QDay Aevum Builder Challenge #1 (Track #4748 Confirmation of Payee).
+    Explorer: <a href="https://explorer-test.qday.info" target="_blank" rel="noopener">explorer-test.qday.info</a> &middot;
+    Faucet: <a href="https://faucet.qday.info/en" target="_blank" rel="noopener">faucet.qday.info</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js" crossorigin="anonymous"></script>
+  <script>
+    const RPC_URL = "https://rpc-test.qday.info";
+    const EXPLORER_URL = "https://explorer-test.qday.info";
+    const TUSD8 = "0x456569838f1d43009A91ebA4263147Afd7233483";
+    const DEPLOYED_REGISTRY = "0x0d82d46d0041Df3bBd7C6A29232935aC03d42A20";
+    const DEPLOYED_VAULT = "0x657bFb6a9561FB66b737D8625cDB2A10BCa1c766";
+    const MERCHANTS = {
+      verified: "0xAE09ff9b881bD73796a2DEf85e1688aC4d3cA84B",
+      revoked: "0x6cb27822Cdc0c99c631674084F807cD0E3042B71"
+    };
+
+    const STATUS_NAMES = ["UNREGISTERED", "MATCH", "NAME_MISMATCH", "REVOKED"];
+    const REGISTRY_ABI = [
+      "function preflightCheck(address payee, bytes32 expectedNormalizedNameHash) view returns (bool ok, uint8 status, uint256 agentId, string legalName, string domain)"
+    ];
+    const VAULT_ABI = [
+      "function totalSettledVolume() view returns (uint256)",
+      "function totalSettlementCount() view returns (uint256)",
+      "function vaultBalance() view returns (uint256)"
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const activeRegistry = params.get("registry") || DEPLOYED_REGISTRY;
+    const activeVault = params.get("vault") || DEPLOYED_VAULT;
+
+    const LOCAL_DIRECTORY = {
+      [MERCHANTS.verified.toLowerCase()]: {
+        agentId: 1,
+        legalName: "Acme Logistics LLC",
+        domain: "acme-logistics.example",
+        verified: true,
+        revoked: false
+      },
+      [MERCHANTS.revoked.toLowerCase()]: {
+        agentId: 2,
+        legalName: "Legacy Vendor Inc",
+        domain: "legacy-vendor.example",
+        verified: false,
+        revoked: true
+      }
+    };
+
+    const announcedProviders = new Map();
+    window.addEventListener("eip6963:announceProvider", (event) => {
+      const detail = event.detail;
+      if (detail?.info?.rdns && detail?.provider) {
+        announcedProviders.set(detail.info.rdns, detail);
+      }
+    });
+    window.dispatchEvent(new Event("eip6963:requestProvider"));
+
+    function getMetaMaskProvider() {
+      if (announcedProviders.has("io.metamask")) {
+        return announcedProviders.get("io.metamask").provider;
+      }
+      if (window.ethereum?.providers?.length) {
+        return window.ethereum.providers.find((p) => p.isMetaMask) || window.ethereum.providers[0];
+      }
+      return window.ethereum || null;
+    }
+
+    function normalizeName(s) {
+      return String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function renderAddressLink(el, addr) {
+      el.textContent = "";
+      if (!addr) {
+        el.textContent = "Pending deploy (set ?registry=0x...)";
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = `${EXPLORER_URL}/address/${addr}`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = `${addr.slice(0, 8)}...${addr.slice(-6)}`;
+      el.appendChild(a);
+    }
+
+    async function rpcCall(method, rpcParams) {
+      const r = await fetch(RPC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: rpcParams }),
+        signal: AbortSignal.timeout(8000)
+      });
+      const j = await r.json();
+      if (j.error) throw new Error(j.error.message);
+      return j.result;
+    }
+
+    async function refreshRpc() {
+      const msg = document.getElementById("walletMsg");
+      renderAddressLink(document.getElementById("rpcRegistry"), activeRegistry);
+      renderAddressLink(document.getElementById("rpcVault"), activeVault);
+      try {
+        const [cidHex, blkHex, decHex] = await Promise.all([
+          rpcCall("eth_chainId", []),
+          rpcCall("eth_blockNumber", []),
+          rpcCall("eth_call", [{ to: TUSD8, data: "0x313ce567" }, "latest"])
+        ]);
+        const cid = parseInt(cidHex, 16);
+        const blk = parseInt(blkHex, 16);
+        const dec = parseInt(decHex, 16);
+        document.getElementById("rpcChainId").textContent = `${cid} (${cidHex})`;
+        document.getElementById("rpcBlock").textContent = blk.toLocaleString();
+        document.getElementById("rpcTokenMeta").textContent = `tUSD8 (${dec} decimals) — Live`;
+
+        if (activeVault && window.ethers) {
+          const iface = new window.ethers.Interface(VAULT_ABI);
+          const [volHex, cntHex, balHex] = await Promise.all([
+            rpcCall("eth_call", [{ to: activeVault, data: iface.encodeFunctionData("totalSettledVolume") }, "latest"]),
+            rpcCall("eth_call", [{ to: activeVault, data: iface.encodeFunctionData("totalSettlementCount") }, "latest"]),
+            rpcCall("eth_call", [{ to: activeVault, data: iface.encodeFunctionData("vaultBalance") }, "latest"])
+          ]);
+          const [vol] = iface.decodeFunctionResult("totalSettledVolume", volHex);
+          const [cnt] = iface.decodeFunctionResult("totalSettlementCount", cntHex);
+          const [bal] = iface.decodeFunctionResult("vaultBalance", balHex);
+          document.getElementById("rpcVaultStats").textContent =
+            `${Number(vol) / 1e6} tUSD8 settled (${cnt.toString()} tx, vault ${Number(bal) / 1e6} tUSD8)`;
+        }
+        msg.textContent = `Connected read-only to QDay Aevum Testnet (chainId=${cid}, block=${blk}).`;
+      } catch (err) {
+        msg.textContent = `RPC probe note: ${err.message} (use CLI npm run probe for direct RPC telemetry).`;
+      }
+    }
+
+    document.getElementById("btnProbeRpc").addEventListener("click", refreshRpc);
+
+    document.getElementById("btnAddNetwork").addEventListener("click", async () => {
+      const msg = document.getElementById("walletMsg");
+      window.dispatchEvent(new Event("eip6963:requestProvider"));
+      const eth = getMetaMaskProvider();
+      if (!eth) {
+        msg.textContent = "No EIP-6963 / EIP-1193 wallet detected. Add Chain ID 44005 / https://rpc-test.qday.info manually.";
+        return;
+      }
+      try {
+        await eth.request({
+          method: "wallet_addEthereumChain",
+          params: [{
+            chainId: "0xabe5",
+            chainName: "QDay Aevum",
+            nativeCurrency: { name: "Test QDay", symbol: "tQDAY", decimals: 18 },
+            rpcUrls: ["https://rpc-test.qday.info"],
+            blockExplorerUrls: ["https://explorer-test.qday.info"]
+          }]
+        });
+        msg.textContent = "QDay Aevum Testnet (44005) added via MetaMask EIP-6963.";
+      } catch (err) {
+        msg.textContent = `Wallet request cancelled or failed: ${err.message}`;
+      }
+    });
+
+    document.getElementById("payeePreset").addEventListener("change", (e) => {
+      const addr = document.getElementById("payeeAddress");
+      const name = document.getElementById("expectedName");
+      if (e.target.value === "match") {
+        addr.value = MERCHANTS.verified;
+        name.value = "Acme Logistics LLC";
+      } else if (e.target.value === "mismatch") {
+        addr.value = MERCHANTS.verified;
+        name.value = "Evil Spoof Corp";
+      } else if (e.target.value === "unregistered") {
+        addr.value = "0xBEEF00000000000000000000000000000000BEEF";
+        name.value = "Acme Logistics LLC";
+      } else {
+        addr.value = MERCHANTS.revoked;
+        name.value = "Legacy Vendor Inc";
+      }
+    });
+
+    function renderCopStatus(badgeClass, badgeText, lines) {
+      const out = document.getElementById("copOutput");
+      out.textContent = "";
+      const span = document.createElement("span");
+      span.className = `badge ${badgeClass}`;
+      span.textContent = badgeText;
+      out.appendChild(span);
+      out.appendChild(document.createTextNode("\n" + lines.join("\n")));
+    }
+
+    document.getElementById("btnRunCop").addEventListener("click", async () => {
+      const rawAddr = document.getElementById("payeeAddress").value.trim();
+      const addrLower = rawAddr.toLowerCase();
+      const expected = normalizeName(document.getElementById("expectedName").value);
+      const amount = Number(document.getElementById("amountTusd8").value);
+
+      if (activeRegistry && window.ethers) {
+        try {
+          const iface = new window.ethers.Interface(REGISTRY_ABI);
+          const expectedHash = window.ethers.keccak256(window.ethers.toUtf8Bytes(expected));
+          const callData = iface.encodeFunctionData("preflightCheck", [rawAddr, expectedHash]);
+          const resHex = await rpcCall("eth_call", [{ to: activeRegistry, data: callData }, "latest"]);
+          const [ok, statusCode, agentId, legalName, domain] = iface.decodeFunctionResult("preflightCheck", resHex);
+          const status = STATUS_NAMES[Number(statusCode)] || "UNKNOWN";
+          if (!ok) {
+            const cls = status === "NAME_MISMATCH" ? "warn" : "err";
+            renderCopStatus(cls, `ON-CHAIN BLOCKED: ${status}`, [
+              `Live Chain 44005 registry: ${activeRegistry}`,
+              legalName ? `Registered payee #${agentId}: "${legalName}" (${domain})` : `Address ${rawAddr} not active.`,
+              `Vault settleInvoice / settleWithAuthorization reverts with PayeeVerificationFailed(${status}).`
+            ]);
+            return;
+          }
+          if (!(amount > 0) || amount > 0.25) {
+            renderCopStatus("warn", "BLOCKED: PER_TX_CAP_EXCEEDED", [
+              `Requested ${amount.toFixed(2)} tUSD8 exceeds live session perTxCap (0.25 tUSD8).`
+            ]);
+            return;
+          }
+          renderCopStatus("ok", "ON-CHAIN MATCH — READY TO SETTLE", [
+            `Live Chain 44005 ERC-8004 Agent #${agentId} | ${legalName} (${domain})`,
+            `Amount: ${amount.toFixed(2)} tUSD8 (${Math.round(amount * 1e6)} base units)`,
+            "Guards: Live Registry MATCH + EIP-3009 / Session Cap OK + Replay Guard Active."
+          ]);
+          return;
+        } catch (err) {
+          renderCopStatus("warn", "RPC PREFLIGHT ERROR — CHECK INPUT", [String(err.message || err)]);
+          return;
+        }
+      }
+
+      const rec = LOCAL_DIRECTORY[addrLower];
+      if (!rec) {
+        renderCopStatus("err", "BLOCKED: UNREGISTERED", [
+          `Address ${rawAddr} is not in AevumPayeeRegistry.`,
+          "Vault settlement reverts with PayeeVerificationFailed(UNREGISTERED)."
+        ]);
+        return;
+      }
+      if (rec.revoked || !rec.verified) {
+        renderCopStatus("err", "BLOCKED: REVOKED", [
+          `ERC-8004 Agent #${rec.agentId} (${rec.legalName}) was revoked.`,
+          "Vault settlement reverts with PayeeVerificationFailed(REVOKED)."
+        ]);
+        return;
+      }
+      if (normalizeName(rec.legalName) !== expected) {
+        renderCopStatus("warn", "BLOCKED: NAME_MISMATCH", [
+          `Expected: "${expected}"`,
+          `On-chain verified name: "${rec.legalName}" (${rec.domain})`,
+          "Vault settlement reverts with PayeeVerificationFailed(NAME_MISMATCH)."
+        ]);
+        return;
+      }
+      if (!(amount > 0) || amount > 0.25) {
+        renderCopStatus("warn", "BLOCKED: PER_TX_CAP_EXCEEDED", [
+          `Requested ${amount.toFixed(2)} tUSD8 exceeds scoped session perTxCap (0.25 tUSD8).`
+        ]);
+        return;
+      }
+      renderCopStatus("ok", "MATCH — READY TO SETTLE", [
+        `ERC-8004 Agent #${rec.agentId} | ${rec.legalName} (${rec.domain})`,
+        `Amount: ${amount.toFixed(2)} tUSD8 (${Math.round(amount * 1e6)} base units)`,
+        "Guards: CoP MATCH + Per-Tx Cap OK + Invoice Replay Guard Active."
+      ]);
+    });
+
+    refreshRpc();
+  </script>
+</body>
+</html>

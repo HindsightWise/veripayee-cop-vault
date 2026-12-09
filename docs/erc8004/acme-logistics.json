@@ -1,0 +1,12 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "agentId": 1,
+  "name": "Acme Logistics LLC",
+  "legalName": "Acme Logistics LLC",
+  "domain": "acme-logistics.example",
+  "chainId": 44005,
+  "registryAddress": "0x0d82d46d0041Df3bBd7C6A29232935aC03d42A20",
+  "payeeAddress": "0xAE09ff9b881bD73796a2DEf85e1688aC4d3cA84B",
+  "settlementAsset": "tUSD8 (0x456569838f1d43009A91ebA4263147Afd7233483)",
+  "status": "VERIFIED_ACTIVE"
+}

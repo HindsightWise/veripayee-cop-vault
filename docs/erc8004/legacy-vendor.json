@@ -1,0 +1,12 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "agentId": 2,
+  "name": "Legacy Vendor Inc",
+  "legalName": "Legacy Vendor Inc",
+  "domain": "legacy-vendor.example",
+  "chainId": 44005,
+  "registryAddress": "0x0d82d46d0041Df3bBd7C6A29232935aC03d42A20",
+  "payeeAddress": "0x6cb27822Cdc0c99c631674084F807cD0E3042B71",
+  "settlementAsset": "tUSD8 (0x456569838f1d43009A91ebA4263147Afd7233483)",
+  "status": "REVOKED"
+}
