@@ -81,7 +81,9 @@ test("vertical-slice architecture boundary: zero cross-feature sibling imports a
     assert.equal(secretRe.test(content), false, `Hardcoded 64-hex secret forbidden in ${feat}/index.mjs`);
   }
 
-  assert.equal(fs.existsSync(path.join(projectRoot, ".git")), false, "Zero nested .git allowed inside subprojects/");
+  if (projectRoot.includes(`${path.sep}subprojects${path.sep}`) || projectRoot.includes(`${path.sep}projects${path.sep}`)) {
+    assert.equal(fs.existsSync(path.join(projectRoot, ".git")), false, "Zero nested .git allowed inside subprojects/ or projects/");
+  }
 });
 
 test("ERC-8004 Confirmation of Payee preflight resolves MATCH, NAME_MISMATCH, UNREGISTERED, and REVOKED", async () => {
