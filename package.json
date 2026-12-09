@@ -1,0 +1,21 @@
+{
+  "name": "veripayee-cop-vault",
+  "version": "1.0.0",
+  "description": "VeriPayee CoP Vault: ERC-8004 Confirmation of Payee Registry and EIP-3009 + Scoped Agent tUSD8 Payment Vault on QDay Aevum Testnet (Chain 44005).",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "probe": "node scripts/aevum_cli.mjs probe",
+    "demo": "node scripts/aevum_cli.mjs demo",
+    "deploy:aevum": "node scripts/deploy_aevum.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.13.5",
+    "solc": "0.8.24"
+  },
+  "devDependencies": {
+    "ganache": "^7.9.2"
+  }
+}
